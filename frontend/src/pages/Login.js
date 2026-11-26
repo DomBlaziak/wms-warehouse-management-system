@@ -57,14 +57,12 @@ const Login = ({ onLoginSuccess }) => {
     }
 
     try {
-      const res = await API.post("/auth/reset-request", {
+      await API.post("/auth/reset-request", {
         username: resetUsername.trim(),
       });
       setResetStatus({
         type: "success",
-        text:
-          res.data?.message ||
-          `Zgłoszenie dla loginu "${resetUsername}" zostało zarejestrowane.`,
+        text: "Jeśli konto istnieje, zgłoszenie zostało zarejestrowane. Skontaktuj się z Administratorem w celu nadania nowego hasła.",
       });
       setResetUsername("");
     } catch (err) {
@@ -171,9 +169,10 @@ const Login = ({ onLoginSuccess }) => {
                   ) : (
                     <>
                       <p className="small text-muted mb-3">
-                        Wpisz swój login w systemie SmartInventory. Zgłoszenie
-                        zostanie wysłane do Administratora, który przygotuje dla
-                        Ciebie nowe hasło.
+                        Wpisz swój login w systemie SmartInventory, aby
+                        zainicjować procedurę resetu hasła, a następnie
+                        skontaktuj się z Administratorem w celu nadania nowego
+                        hasła.
                       </p>
                       <div className="mb-3">
                         <label className="form-label small fw-bold">
